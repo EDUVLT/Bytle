@@ -1,0 +1,430 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Modo oscuro: sigue la preferencia del sistema; la clase .dark lo fuerza y .light lo anula. */
+@custom-variant dark {
+  &:is(.dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:not(:where(.light, .light *)) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-jost);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-highlight: var(--highlight);
+  --color-highlight-soft: var(--highlight-soft);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-on-highlight: var(--on-highlight);
+  --color-info: var(--info);
+  --color-success: var(--success);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* EDUVLT · Bytle — misma paleta que MallaHub (identidad de EDUVLT) */
+  --background: #fafaf7; /* Papel */
+  --foreground: #0b1320; /* Tinta */
+  --card: #ffffff;
+  --card-foreground: #0b1320;
+  --popover: #ffffff;
+  --popover-foreground: #0b1320;
+  --primary: #0b1320; /* Tinta */
+  --primary-foreground: #fafaf7;
+  --secondary: #f2f1ec; /* Papel hueso */
+  --secondary-foreground: #0b1320;
+  --muted: #f2f1ec;
+  --muted-foreground: #5a6070; /* Grafito */
+  --accent: #fcf1d2; /* Resaltador suave */
+  --accent-foreground: #0b1320;
+  --destructive: #c53030;
+  --border: #e3e1da;
+  --input: #d9d6cd;
+  --ring: #e9a80f;
+  --highlight: #e9a80f; /* Resaltador */
+  --highlight-soft: #fcf1d2;
+  --highlight-foreground: #8a5a00;
+  --on-highlight: #0b1320;
+  --info: #2f5fd0; /* Pizarra */
+  --success: #1e7a4f;
+  --chart-1: #0b1320;
+  --chart-2: #e9a80f;
+  --chart-3: #2f5fd0;
+  --chart-4: #1e7a4f;
+  --chart-5: #5a6070;
+  --radius: 0.625rem;
+  --sidebar: #f2f1ec;
+  --sidebar-foreground: #0b1320;
+  --sidebar-primary: #0b1320;
+  --sidebar-primary-foreground: #fafaf7;
+  --sidebar-accent: #fcf1d2;
+  --sidebar-accent-foreground: #0b1320;
+  --sidebar-border: #e3e1da;
+  --sidebar-ring: #e9a80f;
+}
+
+.dark {
+  --background: #0b1320; /* Tinta */
+  --foreground: #f2f1ec;
+  --card: #121b2c;
+  --card-foreground: #f2f1ec;
+  --popover: #121b2c;
+  --popover-foreground: #f2f1ec;
+  --primary: #f2f1ec;
+  --primary-foreground: #0b1320;
+  --secondary: #1a2436;
+  --secondary-foreground: #f2f1ec;
+  --muted: #1a2436;
+  --muted-foreground: #9aa3b5;
+  --accent: #3a2c0a;
+  --accent-foreground: #f2f1ec;
+  --destructive: #f07171;
+  --border: rgb(242 241 236 / 10%);
+  --input: rgb(242 241 236 / 15%);
+  --ring: #e9a80f;
+  --highlight: #e9a80f;
+  --highlight-soft: #3a2c0a;
+  --highlight-foreground: #f5c94a;
+  --on-highlight: #0b1320;
+  --info: #7fa3f5;
+  --success: #4cc38a;
+  --chart-1: #f2f1ec;
+  --chart-2: #e9a80f;
+  --chart-3: #7fa3f5;
+  --chart-4: #4cc38a;
+  --chart-5: #9aa3b5;
+  --sidebar: #121b2c;
+  --sidebar-foreground: #f2f1ec;
+  --sidebar-primary: #e9a80f;
+  --sidebar-primary-foreground: #0b1320;
+  --sidebar-accent: #1a2436;
+  --sidebar-accent-foreground: #f2f1ec;
+  --sidebar-border: rgb(242 241 236 / 10%);
+  --sidebar-ring: #e9a80f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --background: #0b1320; /* Tinta */
+    --foreground: #f2f1ec;
+    --card: #121b2c;
+    --card-foreground: #f2f1ec;
+    --popover: #121b2c;
+    --popover-foreground: #f2f1ec;
+    --primary: #f2f1ec;
+    --primary-foreground: #0b1320;
+    --secondary: #1a2436;
+    --secondary-foreground: #f2f1ec;
+    --muted: #1a2436;
+    --muted-foreground: #9aa3b5;
+    --accent: #3a2c0a;
+    --accent-foreground: #f2f1ec;
+    --destructive: #f07171;
+    --border: rgb(242 241 236 / 10%);
+    --input: rgb(242 241 236 / 15%);
+    --ring: #e9a80f;
+    --highlight: #e9a80f;
+    --highlight-soft: #3a2c0a;
+    --highlight-foreground: #f5c94a;
+    --on-highlight: #0b1320;
+    --info: #7fa3f5;
+    --success: #4cc38a;
+    --chart-1: #f2f1ec;
+    --chart-2: #e9a80f;
+    --chart-3: #7fa3f5;
+    --chart-4: #4cc38a;
+    --chart-5: #9aa3b5;
+    --sidebar: #121b2c;
+    --sidebar-foreground: #f2f1ec;
+    --sidebar-primary: #e9a80f;
+    --sidebar-primary-foreground: #0b1320;
+    --sidebar-accent: #1a2436;
+    --sidebar-accent-foreground: #f2f1ec;
+    --sidebar-border: rgb(242 241 236 / 10%);
+    --sidebar-ring: #e9a80f;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+      color-scheme: dark;
+    }
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+}
+
+/* Firma de la marca: el trazo de resaltador sobre un libro. Usar con moderación (una vez
+   por pantalla, en la idea principal). */
+@utility highlight {
+  background-image: linear-gradient(
+    transparent 58%,
+    color-mix(in oklab, var(--highlight) 55%, transparent) 58%,
+    color-mix(in oklab, var(--highlight) 55%, transparent) 92%,
+    transparent 92%
+  );
+  box-decoration-break: clone;
+  padding-inline: 0.1em;
+}
+
+/* Objetivo táctil: en pantallas táctiles todo lo que se toca mide al menos 44 × 44 px (el área
+   crece, el aspecto en escritorio no cambia). No toca `display` (no debe pisar `hidden`): en un
+   enlace en línea, acompañar con `inline-flex items-center`. */
+@utility tap {
+  @media (pointer: coarse) {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+}
+
+/* Antetítulo: Jost en mayúsculas con tracking amplio, como el lema del logo. */
+@utility eyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--muted-foreground);
+}
+
+/* ── Movimiento ────────────────────────────────────────────────────────────────────────
+   Lo que sale se va rápido para no competir; lo que entra llega con calma, desacelerando.
+   Todo se apaga con prefers-reduced-motion (al final del archivo). */
+:root {
+  --duration-exit: 150ms;
+  --duration-enter: 260ms;
+  --duration-move: 400ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.68;
+  }
+}
+
+@utility skeleton-region {
+  @media (prefers-reduced-motion: no-preference) {
+    animation:
+      fade var(--duration-enter) var(--ease-out) 150ms both,
+      skeleton-pulse 2s ease-in-out 410ms infinite;
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 var(--rise, 10px);
+  }
+}
+
+/* Navegación entre páginas (PageTransition). El root no se anima: solo el contenido. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.page-exit) {
+  animation: var(--duration-exit) var(--ease-in) both fade reverse;
+}
+::view-transition-new(.page-enter) {
+  animation:
+    var(--duration-enter) var(--ease-out) var(--duration-exit) both fade,
+    var(--duration-move) var(--ease-out) both rise;
+}
+/* Encabezado y pie quedan fijos: son el ancla mientras cambia el contenido. */
+::view-transition-group(site-header),
+::view-transition-group(site-footer) {
+  animation: none;
+  z-index: 10;
+}
+
+/* Relevo de carga (LoadingSwap). */
+::view-transition-old(.slide-down) {
+  --rise: -8px;
+  animation:
+    var(--duration-exit) var(--ease-in) both fade reverse,
+    var(--duration-exit) var(--ease-in) both rise reverse;
+}
+::view-transition-new(.slide-up) {
+  animation:
+    var(--duration-enter) var(--ease-out) var(--duration-exit) both fade,
+    var(--duration-move) var(--ease-out) both rise;
+}
+
+/* Desplazamiento suave para anclas (#seccion), solo si el usuario no pide menos movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Aparición al hacer scroll, para contenido futuro: añade `reveal` a un bloque y entra
+   suave al asomarse en la pantalla. Usa animaciones ligadas al scroll (CSS puro, sin JS);
+   en navegadores sin soporte el bloque simplemente se ve. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation:
+        fade linear both,
+        rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+      --rise: 24px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    /* biome-ignore lint/complexity/noImportantStyles: (*) es menos específico que (.page-exit); sin esto no ganaría */
+    animation: none !important;
+  }
+}
+
+/* Texto largo (ayuda, términos, privacidad): ritmo de lectura sin plugin de tipografía. */
+@utility doc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--foreground);
+  text-wrap: pretty;
+
+  & h2 {
+    margin-top: 2.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+    scroll-margin-top: 5rem;
+    text-wrap: balance;
+  }
+  & h3 {
+    margin-top: 1.5rem;
+    font-weight: 600;
+    scroll-margin-top: 5rem;
+  }
+  & :is(p, ul, ol, table, dl) {
+    margin-top: 0.75rem;
+  }
+  & ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  & ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  & li + li {
+    margin-top: 0.35rem;
+  }
+  & a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  & a:hover {
+    color: var(--highlight-foreground, var(--foreground));
+  }
+  & strong {
+    font-weight: 600;
+  }
+  & code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+  }
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    display: block;
+    overflow-x: auto;
+  }
+  & :is(th, td) {
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    text-align: left;
+    vertical-align: top;
+  }
+  & th {
+    font-weight: 600;
+  }
+}
+
+/* ── Bytle ─────────────────────────────────────────────────────────────────────────────
+   Una casilla calificada entra con un pequeño giro, en cascada (`--i` = posición). */
+@keyframes tile-in {
+  from {
+    transform: rotateX(90deg);
+  }
+}
+@utility tile-reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: tile-in var(--duration-move) var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+}
