@@ -4,7 +4,9 @@ Un reto de código al día. Bytle es un juego de adivinanzas de programación, e
 cuatro modos diarios. Cada reto termina con una explicación: no se trata solo de acertar, sino
 de entender por qué.
 
-Un proyecto de **EDUVLT**, como [MallaHub](https://github.com/eduvlt/MallaHub).
+Juega en **https://bytle.vercel.app**. Un proyecto de **EDUVLT**, como [MallaHub](https://github.com/eduvlt/MallaHub).
+
+Cada subida a `main` se despliega sola en Vercel.
 
 ## Modos
 
